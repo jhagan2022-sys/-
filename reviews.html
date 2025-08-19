@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews - Wallace Landscaping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Customer Reviews</h1>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="container">
+    <h3>Leave Your Review</h3>
+    <form class="contact-form" id="reviewForm">
+      <input type="text" id="reviewerName" placeholder="Your Name" required>
+      <textarea id="reviewText" rows="4" placeholder="Your Review" required></textarea>
+      <button type="submit">Submit Review</button>
+    </form>
+    <div id="reviewsContainer"></div>
+  </div>
+  <script>
+    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('reviewerName').value;
+      const text = document.getElementById('reviewText').value;
+      const reviewBox = document.createElement('div');
+      reviewBox.classList.add('review-box');
+      reviewBox.innerHTML = `<p>⭐⭐⭐⭐⭐ "${text}" - ${name}</p>`;
+      document.getElementById('reviewsContainer').appendChild(reviewBox);
+      document.getElementById('reviewForm').reset();
+    });
+  </script>
+  <footer>
+    <p>&copy; 2025 Wallace Landscaping | Designed with care</p>
+  </footer>
+</body>
+</html>
